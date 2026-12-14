@@ -1,0 +1,167 @@
+import { useMemo } from 'react';
+import { coverConfig } from '@/data/weddingData';
+import { useReveal } from '@/hooks/useReveal';
+import {
+  Section,
+  MangoLeafToran,
+  MarigoldString,
+  CornerOrnaments,
+  GoldDivider,
+  Reveal,
+  LetterReveal,
+  GlowParticles,
+} from '@/components/decor';
+
+function WeddingTray({ side, visible }: { side: 'left' | 'right'; visible: boolean }) {
+  const flip = side === 'right' ? ({ transform: 'scaleX(-1)' } as const) : undefined;
+  return (
+    <div
+      className={`tray-enter-${side} ${visible ? 'is-visible' : ''}`}
+      style={{ transitionDelay: '700ms' }}
+    >
+      <svg className="w-20 sm:w-28 md:w-36 text-[#a97c1f]" viewBox="0 0 200 150" style={flip} aria-hidden>
+        <ellipse cx="100" cy="118" rx="78" ry="14" fill="#c99a2e" opacity=".25" />
+        <ellipse cx="100" cy="112" rx="74" ry="13" fill="#dfb64a" />
+        <ellipse cx="100" cy="109" rx="74" ry="13" fill="#eccf74" />
+        <ellipse cx="100" cy="96" rx="30" ry="20" fill="#b13c3c" />
+        <path d="M85 88 q15 -34 30 0 q-15 8 -30 0z" fill="#962c2c" />
+        <circle cx="78" cy="96" r="7" fill="#e8862e" />
+        <circle cx="122" cy="96" r="7" fill="#e8862e" />
+        <path d="M60 100 q10 -14 20 -2" stroke="#3f6b2f" strokeWidth="3" fill="none" />
+        <path d="M120 100 q10 -14 20 -2" stroke="#3f6b2f" strokeWidth="3" fill="none" />
+        <rect x="92" y="60" width="16" height="26" rx="3" fill="#c99a2e" />
+        <ellipse cx="100" cy="58" rx="12" ry="6" fill="#f5e3a8" />
+      </svg>
+    </div>
+  );
+}
+
+function ConchShell() {
+  return (
+    <svg className="w-12 sm:w-16 text-[#dfb64a]" viewBox="0 0 64 48" aria-hidden>
+      <path d="M8 30 C10 12 30 4 44 12 C56 19 58 34 48 40 C40 45 26 44 18 40 C12 37 7 35 8 30z" fill="#eccf74" stroke="#c99a2e" strokeWidth="1.5" />
+      <path d="M14 30 C16 20 28 14 38 18" stroke="#c99a2e" strokeWidth="1.4" fill="none" />
+      <path d="M18 34 C22 27 32 24 42 27" stroke="#c99a2e" strokeWidth="1.2" fill="none" />
+    </svg>
+  );
+}
+
+function Kalash() {
+  return (
+    <svg className="w-14 sm:w-20" viewBox="0 0 80 110" aria-hidden>
+      <path d="M14 22 C14 12 26 8 40 8 C54 8 66 12 66 22 C66 30 60 32 60 36 L20 36 C20 32 14 30 14 22z" fill="#c99a2e" />
+      <path d="M20 40 h40 c8 14 10 34 2 48 c-6 10 -38 10 -44 0 c-8 -14 -6 -34 2 -48z" fill="#b13c3c" />
+      <path d="M20 40 h40 c8 14 10 34 2 48 c-6 10 -38 10 -44 0 c-8 -14 -6 -34 2 -48z" fill="url(#ksh)" opacity=".5" />
+      <defs>
+        <linearGradient id="ksh" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#eccf74" />
+          <stop offset="1" stopColor="#671f1f" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="10" rx="10" ry="4" fill="#3f6b2f" />
+      <circle cx="40" cy="6" r="5" fill="#e8862e" />
+    </svg>
+  );
+}
+
+function Emblem() {
+  const { ref, visible } = useReveal<HTMLDivElement>(0.3, 'scale');
+  return (
+    <div ref={ref} className={`relative mx-auto h-64 w-64 sm:h-80 sm:w-80 ${visible ? 'reveal-scale is-visible' : 'reveal-scale'}`}>
+      <div className="absolute inset-0 rounded-full border-4 border-[#dfb64a] shadow-ornate" />
+      <div className="absolute inset-3 rounded-full border border-[#c99a2e]/60" />
+      <div className="absolute inset-6 rounded-full border-2 border-dotted border-[#dfb64a]/70 animate-slow-spin" />
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 200" aria-hidden>
+        <circle cx="100" cy="30" r="4" fill="#c99a2e" />
+        <circle cx="100" cy="170" r="4" fill="#c99a2e" />
+        <circle cx="30" cy="100" r="4" fill="#c99a2e" />
+        <circle cx="170" cy="100" r="4" fill="#c99a2e" />
+        <path d="M100 55 l14 28 -28 0z" fill="#dfb64a" opacity=".7" />
+        <path d="M100 145 l14 -28 -28 0z" fill="#dfb64a" opacity=".7" />
+      </svg>
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <span
+            key={i}
+            className="absolute rounded-full animate-glow-rise"
+            style={{
+              left: `${12 + i * 14}%`,
+              bottom: '5%',
+              width: 4 + (i % 3) * 2,
+              height: 4 + (i % 3) * 2,
+              background: 'radial-gradient(circle, #f5e3a8, rgba(223,182,74,0))',
+              boxShadow: '0 0 8px 2px rgba(236,207,116,.8)',
+              animationDelay: `${i * 1.6}s`,
+              animationDuration: `${8 + i * 1.2}s`,
+            }}
+          />
+        ))}
+      </div>
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center">
+        <span className="font-bengali text-xs text-[#a97c1f]">{coverConfig.invocation}</span>
+        <LetterReveal text={coverConfig.title} className="gold-text font-bengali text-5xl font-bold leading-tight sm:text-6xl" step={90} delay={400} />
+        <span className="mt-1 text-[11px] font-medium text-[#962c2c] sm:text-xs">
+          {coverConfig.subtitle}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function CoverSection() {
+  const names = useMemo(() => ['তিতলি', 'সৌম্য'], []);
+  const trays = useReveal<HTMLDivElement>(0.2);
+  const dateLine = useMemo(
+    () =>
+      new Date(coverConfig.weddingDateIso).toLocaleDateString('bn-BD', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }),
+    [],
+  );
+
+  return (
+    <Section id="cover" className="min-h-screen bg-ivory-50 py-14">
+      <MangoLeafToran />
+      <MarigoldString side="left" />
+      <MarigoldString side="right" />
+      <GlowParticles count={12} />
+      <div className="mx-auto max-w-3xl px-6 pb-6">
+        <CornerOrnaments />
+        <Reveal>
+          <p className="text-center font-bengali text-sm tracking-wide text-[#a97c1f]">
+            {coverConfig.preTitle}
+          </p>
+        </Reveal>
+        <Reveal delay={120}>
+          <Emblem />
+        </Reveal>
+        <div ref={trays.ref} className={`mt-6 flex items-center justify-center gap-3 sm:gap-4 ${trays.visible ? 'is-visible' : ''}`}>
+          <WeddingTray side="left" visible={trays.visible} />
+          <div className="text-center">
+            <p className="font-bengali text-2xl font-semibold text-[#7c2424] opacity-0 sm:text-3xl" style={trays.visible ? { animation: 'fade-up .9s ease-out .9s both' } : undefined}>
+              {names[0]} <span className="gold-text">&amp;</span> {names[1]}
+            </p>
+            <GoldDivider className="my-3" />
+            <p className="text-sm font-medium text-[#962c2c] opacity-0 sm:text-base" style={trays.visible ? { animation: 'fade-up .9s ease-out 1.15s both' } : undefined}>
+              {dateLine}
+            </p>
+          </div>
+          <WeddingTray side="right" visible={trays.visible} />
+        </div>
+        <Reveal delay={300}>
+          <div className="mt-8 flex items-end justify-center gap-6">
+            <Kalash />
+            <div className="flex flex-col items-center gap-2">
+              <span className="h-6 w-px bg-[#dfb64a]" />
+              <ConchShell />
+              <span className="h-6 w-px bg-[#dfb64a]" />
+            </div>
+            <Kalash />
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}

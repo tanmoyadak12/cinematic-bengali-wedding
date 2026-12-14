@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fdf9ef;
+  color: #4a1616;
+  font-family: 'Hind Siliguri', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+.font-bengali {
+  font-family: 'Noto Serif Bengali', serif;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #a97c1f 0%, #eccf74 35%, #c99a2e 60%, #f5e3a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-frame {
+  border: 2px solid #dfb64a;
+  outline: 1px solid rgba(201, 154, 46, 0.55);
+  outline-offset: 4px;
+}
+
+.ornate-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dfb64a 20%, #eccf74 50%, #dfb64a 80%, transparent);
+}
+
+/* ---------- Vertical page transitions and scroll reveals ---------- */
+.section-page {
+  opacity: 0;
+  transform: translateY(42px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.section-page.section-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-down,
+.reveal-scale {
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal { transform: translateY(28px); }
+.reveal-left { transform: translateX(-48px); }
+.reveal-right { transform: translateX(48px); }
+.reveal-down { transform: translateY(-28px); }
+.reveal-scale { transform: scale(0.9); }
+.reveal.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-down.is-visible,
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Double doors (3D) ---------- */
+.doors-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+.door-panel {
+  transform-origin: left center;
+  transition: transform 2.2s cubic-bezier(0.65, 0, 0.25, 1), opacity 2.2s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.door-panel.right {
+  transform-origin: right center;
+}
+.doors-open .door-panel.left { transform: rotateY(-105deg); }
+.doors-open .door-panel.right { transform: rotateY(105deg); }
+.doors-glow {
+  opacity: 0;
+  transition: opacity 2.4s ease 0.7s;
+}
+.doors-open .doors-glow { opacity: 1; }
+
+/* ---------- Parting curtains ---------- */
+.curtain-panel {
+  transition: transform 1.5s cubic-bezier(0.65, 0, 0.25, 1), opacity 1.5s ease;
+  will-change: transform;
+}
+.curtain-left { transform-origin: left center; }
+.curtain-right { transform-origin: right center; }
+.curtains-open .curtain-left { transform: translateX(-104%); }
+.curtains-open .curtain-right { transform: translateX(104%); }
+
+/* ---------- Letter-by-letter text ---------- */
+.letter-reveal .ltr {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em) scale(0.85);
+  filter: blur(4px);
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+  will-change: opacity, transform, filter;
+}
+.letter-reveal.is-visible .ltr {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* ---------- Drawn SVG borders ---------- */
+.draw-border path,
+.draw-border rect {
+  stroke-dasharray: var(--dash, 1200);
+  stroke-dashoffset: var(--dash, 1200);
+  transition: stroke-dashoffset 2.8s ease 0.2s;
+}
+.draw-border.is-visible path,
+.draw-border.is-visible rect {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- Self-drawing checkmark ---------- */
+.tick-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: tick-draw 0.6s ease forwards 0.15s;
+}
+@keyframes tick-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- Shimmer sweep on frames ---------- */
+.shimmer-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 55%;
+  height: 220%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(245, 227, 168, 0.4), transparent);
+  animation: shimmer-move 4.5s ease-in-out infinite;
+}
+@keyframes shimmer-move {
+  0%, 55% { left: -80%; }
+  100% { left: 160%; }
+}
+
+/* ---------- Slow cinematic zooms ---------- */
+.cinema-zoom {
+  animation: cinema-zoom 9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cinema-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.photo-slow-zoom {
+  animation: photo-slow-zoom 22s ease-in-out infinite alternate;
+}
+@keyframes photo-slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+/* ---------- Toran drop-in ---------- */
+.drop-in {
+  opacity: 0;
+  transform: translateY(-36px);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drop-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Sequential tray entrances ---------- */
+.tray-enter-left,
+.tray-enter-right {
+  opacity: 0;
+  transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tray-enter-left { transform: translateX(-70px); }
+.tray-enter-right { transform: translateX(70px); }
+.tray-enter-left.is-visible,
+.tray-enter-right.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Glow pulse for CTA ---------- */
+.glow-pulse {
+  animation: glow-pulse 3.2s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(240, 166, 58, 0.35); }
+  50% { box-shadow: 0 0 44px rgba(240, 166, 58, 0.65); }
+}
+
+/* ---------- Stamp entrance stagger ---------- */
+.stamp-enter {
+  opacity: 0;
+  transform: rotate(-8deg) scale(0.6);
+  animation: stamp-enter 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes stamp-enter {
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+/* ---------- Directional section slide (nav click) ---------- */
+.nav-slide-right {
+  animation: nav-slide-r 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-slide-left {
+  animation: nav-slide-l 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes nav-slide-r {
+  from { opacity: 0.25; transform: translateX(70px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nav-slide-l {
+  from { opacity: 0.25; transform: translateX(-70px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Progressive light layers (finale) ---------- */
+.light-layer {
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+.light-on { opacity: 1; }
+
+::selection {
+  background: #dfb64a;
+  color: #2e0d0d;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .section-page, .reveal, .reveal-left, .reveal-right, .reveal-down, .reveal-scale,
+  .drop-in, .tray-enter-left, .tray-enter-right,
+  .letter-reveal .ltr {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .door-panel { transition-duration: 0.01s !important; }
+  .doors-open .door-panel.left,
+  .doors-open .door-panel.right { transform: rotateY(-89deg) !important; }
+  .curtain-panel { transition-duration: 0.01s !important; }
+  .draw-border path, .draw-border rect { stroke-dashoffset: 0 !important; transition: none !important; }
+  .cinema-zoom, .photo-slow-zoom, .shimmer-sweep::after,
+  .glow-pulse, .stamp-enter, .nav-slide-left, .nav-slide-right {
+    animation: none !important;
+  }
+  .shimmer-sweep { display: none; }
+}
+
+
+/* Discreet background music controls */
+.wedding-audio-control {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid rgba(218, 176, 91, .55);
+  border-radius: 999px;
+  background: rgba(73, 20, 25, .82);
+  color: #f8e7bd;
+  box-shadow: 0 4px 18px rgba(0,0,0,.18);
+  backdrop-filter: blur(8px);
+}
+.wedding-audio-button, .wedding-audio-mute {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wedding-audio-button { width: 34px; height: 34px; }
+.wedding-audio-mute { width: 26px; height: 26px; opacity: .82; }
+.wedding-audio-button:focus-visible, .wedding-audio-mute:focus-visible {
+  outline: 2px solid #f5d58b; outline-offset: 2px;
+}
+.wedding-audio-button:hover, .wedding-audio-mute:hover { background: rgba(255,255,255,.12); }
