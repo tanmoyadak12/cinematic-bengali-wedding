@@ -5,7 +5,7 @@ title: string;
 
 export const AUDIO_PLAYLIST: AudioTrack[] = [
 {
-src: '/audio/01-wedding-theme.mp3',
+src: "${import.meta.env.BASE_URL}audio/01-wedding-theme.mp3",
 title: 'Wedding Theme',
 },
 ];
