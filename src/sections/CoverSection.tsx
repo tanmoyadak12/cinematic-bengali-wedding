@@ -1,3 +1,4 @@
+
 import { useMemo } from 'react';
 import { coverConfig } from '@/data/weddingData';
 import { useReveal } from '@/hooks/useReveal';
@@ -47,20 +48,59 @@ function ConchShell() {
   );
 }
 
-function Kalash() {
+function Kalash({ side }: { side: 'left' | 'right' }) {
   return (
-    <svg className="w-14 sm:w-20" viewBox="0 0 80 110" aria-hidden>
-      <path d="M14 22 C14 12 26 8 40 8 C54 8 66 12 66 22 C66 30 60 32 60 36 L20 36 C20 32 14 30 14 22z" fill="#c99a2e" />
-      <path d="M20 40 h40 c8 14 10 34 2 48 c-6 10 -38 10 -44 0 c-8 -14 -6 -34 2 -48z" fill="#b13c3c" />
-      <path d="M20 40 h40 c8 14 10 34 2 48 c-6 10 -38 10 -44 0 c-8 -14 -6 -34 2 -48z" fill="url(#ksh)" opacity=".5" />
+    <svg
+      className={`w-16 sm:w-20 ${side === 'right' ? '-scale-x-100' : ''}`}
+      viewBox="0 0 100 140"
+      aria-hidden
+    >
       <defs>
-        <linearGradient id="ksh" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#eccf74" />
-          <stop offset="1" stopColor="#671f1f" />
+        <linearGradient id={`pot-${side}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e7a06a" />
+          <stop offset=".45" stopColor="#a84932" />
+          <stop offset="1" stopColor="#713024" />
+        </linearGradient>
+        <linearGradient id={`gold-${side}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f6dc83" />
+          <stop offset="1" stopColor="#b88622" />
         </linearGradient>
       </defs>
-      <ellipse cx="40" cy="10" rx="10" ry="4" fill="#3f6b2f" />
-      <circle cx="40" cy="6" r="5" fill="#e8862e" />
+
+      {/* Mango leaves */}
+      <g fill="#386b36" stroke="#28552c" strokeWidth="1">
+        <path d="M48 48 C25 36 15 18 12 7 C34 13 45 28 48 48Z" />
+        <path d="M49 47 C34 25 35 10 39 3 C53 19 54 33 49 47Z" />
+        <path d="M52 47 C55 22 68 8 80 5 C77 27 65 42 52 47Z" />
+        <path d="M53 48 C73 29 87 29 96 32 C83 47 67 52 53 48Z" />
+      </g>
+
+      {/* Coconut */}
+      <path d="M39 31 Q50 18 62 31 L65 48 Q50 55 36 48Z" fill="#87512c" />
+      <path d="M42 33 Q50 25 59 33" stroke="#d8a45a" strokeWidth="2" fill="none" />
+
+      {/* Sacred red thread */}
+      <path d="M30 54 Q50 61 70 54" stroke="#a52d2d" strokeWidth="3" fill="none" />
+
+      {/* Pot neck and rim */}
+      <path d="M38 54 L62 54 L66 68 L34 68Z" fill={`url(#gold-${side})`} />
+      <ellipse cx="50" cy="55" rx="17" ry="5" fill="#f1d27a" stroke="#b88622" />
+
+      {/* Main earthen pot */}
+      <path
+        d="M35 68 C20 78 20 96 27 116 C32 130 68 130 73 116 C80 96 80 78 65 68Z"
+        fill={`url(#pot-${side})`}
+        stroke="#743323"
+        strokeWidth="1.5"
+      />
+
+      {/* Pot shine */}
+      <path d="M34 79 Q27 97 36 115" stroke="#f2bd8e" strokeWidth="4" opacity=".55" fill="none" />
+      <path d="M30 118 Q50 128 70 118" stroke="#5e291e" strokeWidth="2" fill="none" />
+
+      {/* Decorative golden band */}
+      <path d="M29 78 Q50 86 71 78" stroke="#e5bf5c" strokeWidth="3" fill="none" />
+      <circle cx="50" cy="81" r="3" fill="#f5df98" />
     </svg>
   );
 }
@@ -107,17 +147,9 @@ function Emblem() {
         ))}
       </div>
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-8 text-center">
-        <span className="max-w-full font-bengali text-xs leading-relaxed text-[#a97c1f] sm:text-sm">
-          {coverConfig.invocation}
-        </span>
-
-        <span className="gold-text max-w-full text-center font-bengali text-3xl font-bold leading-relaxed sm:text-4xl">
-          {coverConfig.title}
-        </span>
-
-        <span className="max-w-[90%] text-center font-bengali text-xs font-medium leading-7 text-[#962c2c] sm:text-sm">
-          {coverConfig.subtitle}
+      <div className="absolute inset-0 flex items-center justify-center px-5 text-center">
+        <span className="gold-text font-bengali text-3xl font-bold leading-relaxed sm:text-4xl">
+          শুভ বিবাহ
         </span>
       </div>
     </div>
@@ -141,11 +173,11 @@ export default function CoverSection() {
   );
 
   return (
-    <Section id="cover" className="min-h-screen bg-ivory-50 py-14">
+    <Section id="cover" className="relative min-h-screen bg-ivory-50 py-14">
       <div
         className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `linear-gradient(rgba(253,249,239,0.82), rgba(253,249,239,0.90)), url("${backgroundPhoto}")`,
+          backgroundImage: `linear-gradient(rgba(253,249,239,0.22), rgba(253,249,239,0.30)), url("${backgroundPhoto}")`,
         }}
         aria-hidden
       />
@@ -158,12 +190,6 @@ export default function CoverSection() {
 
         <div className="mx-auto max-w-3xl px-6 pb-6">
           <CornerOrnaments />
-
-          <Reveal>
-            <p className="text-center font-bengali text-sm tracking-wide text-[#a97c1f]">
-              {coverConfig.preTitle}
-            </p>
-          </Reveal>
 
           <Reveal delay={120}>
             <Emblem />
@@ -208,7 +234,7 @@ export default function CoverSection() {
 
           <Reveal delay={300}>
             <div className="mt-8 flex items-end justify-center gap-6">
-              <Kalash />
+              <Kalash side="left" />
 
               <div className="flex flex-col items-center gap-2">
                 <span className="h-6 w-px bg-[#dfb64a]" />
@@ -216,7 +242,7 @@ export default function CoverSection() {
                 <span className="h-6 w-px bg-[#dfb64a]" />
               </div>
 
-              <Kalash />
+              <Kalash side="right" />
             </div>
           </Reveal>
         </div>
